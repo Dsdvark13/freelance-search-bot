@@ -1,0 +1,27 @@
+[
+  {
+    "id": "fl",
+    "name": "FL.ru",
+    "url": "https://www.fl.ru/rss/all.xml",
+    "enabled": true
+  },
+  {
+    "id": "workspace",
+    "name": "Workspace",
+    "url": "https://workspace.ru/tenders/rss/",
+    "enabled": true
+  },
+  {
+    "id": "kwork",
+    "name": "Kwork",
+    "url": "https://kwork.ru/projects",
+    "kind": "kwork",
+    "enabled": true
+  },
+  {
+    "id": "freelancehunt",
+    "name": "Freelancehunt (русский и украинский)",
+    "url": "https://freelancehunt.com/projects.rss",
+    "enabled": false
+  }
+]

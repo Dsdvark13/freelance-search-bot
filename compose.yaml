@@ -1,0 +1,32 @@
+services:
+  radar:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      WEBAPP_HOST: 0.0.0.0
+      WEBAPP_PORT: 8080
+      DATABASE_PATH: data/bot.sqlite3
+    volumes:
+      - radar_data:/app/data
+    expose:
+      - "8080"
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - radar
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?Укажи APP_DOMAIN в .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/${CADDYFILE:-Caddyfile}:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  radar_data:
+  caddy_data:
+  caddy_config:
